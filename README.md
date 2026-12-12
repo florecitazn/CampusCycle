@@ -96,19 +96,6 @@ Di folder `frontend`:
 | `npm run preview` | Pratinjau hasil build |
 | `npm run lint` | Pemeriksaan ESLint |
 
-## Deploy ke Vercel
-
-1. Impor repo ini di [vercel.com/new](https://vercel.com/new).
-2. Atur **Root Directory** ke `frontend`. Framework terdeteksi otomatis sebagai Vite.
-3. Tambahkan Environment Variables: `VITE_SUPABASE_URL` dan `VITE_SUPABASE_ANON_KEY`.
-4. Deploy. File `frontend/vercel.json` memastikan semua rute ditangani oleh React Router.
-5. Di Supabase, buka **Authentication → URL Configuration**, lalu tambahkan domain Vercel ke *Site URL* dan *Redirect URLs* agar login dan reset password berfungsi.
-
-## Keamanan
-
-- Jangan pernah meng-commit file `.env` atau kunci `service_role` Supabase.
-- Hanya kunci `anon` (publik) yang boleh dipakai di frontend. Pastikan Row Level Security aktif pada tabel Supabase.
-
 ## Lisensi
 
 Proyek ini dibuat untuk keperluan akademik.
