@@ -7,7 +7,7 @@ import {
   EVENT_LABEL, STATUS_LABEL, rupiah, formatDate, formatDateTime,
   isPaid, feeSummary, openDocument,
 } from "../lib/loanDocs";
-import "../styles/inventaris.css";
+import "../styles/Inventaris.css";
 import "../styles/Peminjaman.css";
 
 const categories = [

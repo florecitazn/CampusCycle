@@ -4,7 +4,7 @@ import DashboardLayout from "../components/DashboardLayout";
 import { useSession } from "../context/SessionContext";
 import { waLink } from "../lib/phone";
 import { supabase } from "../lib/supabase";
-import "../styles/dashboard.css";
+import "../styles/Dashboard.css";
 
 const categories = [
   "Semua Kategori",

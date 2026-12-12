@@ -5,7 +5,7 @@ import { useSession } from "../context/SessionContext";
 import { waLink } from "../lib/phone";
 import { supabase } from "../lib/supabase";
 import { openDocument } from "../lib/loanDocs";
-import "../styles/dashboard.css";
+import "../styles/Dashboard.css";
 import "../styles/Peminjaman.css";
 
 const STATUS_LABEL = {

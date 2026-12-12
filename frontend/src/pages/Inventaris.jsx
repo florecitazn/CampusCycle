@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import DashboardLayout from "../components/DashboardLayout.jsx";
 import { useSession } from "../context/SessionContext";
 import { supabase } from "../lib/supabase";
-import "../styles/inventaris.css";
+import "../styles/Inventaris.css";
 
 const layoutCss = `
 /* Penataan jarak & perataan halaman Inventaris */
