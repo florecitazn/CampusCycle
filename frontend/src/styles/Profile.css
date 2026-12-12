@@ -1,0 +1,701 @@
+/* ========================================
+   CAMPUSCYCLE - HALAMAN PROFIL
+   Dominan putih, terstruktur, palet tetap
+======================================== */
+
+.cc-prof-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* 1. Kartu Identitas Atas */
+.cc-prof-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 22px 26px;
+  background: #ffffff;
+  border: 1px solid #e2eee4;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px #183d2b0a;
+}
+
+.cc-prof-hero-main {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
+}
+
+.cc-prof-monogram {
+  width: 56px;
+  height: 56px;
+  flex: 0 0 56px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #08734d, #00563e);
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.cc-prof-monogram.small {
+  width: 40px;
+  height: 40px;
+  flex-basis: 40px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.cc-prof-hero-copy {
+  min-width: 0;
+}
+
+.cc-prof-badges {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.cc-prof-hero-copy h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+  color: #17251d;
+}
+
+.cc-prof-hero-copy p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #64746a;
+}
+
+.cc-prof-hero-side {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-shrink: 0;
+}
+
+.cc-prof-meter {
+  width: 210px;
+  padding: 12px 14px;
+  background: #f7fbf8;
+  border: 1px solid #e6f0e8;
+  border-radius: 12px;
+}
+
+.cc-prof-meter-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: #4f665a;
+}
+
+.cc-prof-meter-head strong {
+  color: #07583d;
+  font-weight: 800;
+}
+
+.cc-prof-meter-track {
+  height: 6px;
+  margin: 8px 0 6px;
+  border-radius: 999px;
+  background: #e2eee4;
+  overflow: hidden;
+}
+
+.cc-prof-meter-track span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #55b47c, #08734d);
+  transition: width 0.25s ease;
+}
+
+.cc-prof-meter small {
+  display: block;
+  font-size: 11px;
+  color: #718276;
+}
+
+.cc-prof-preview-toggle {
+  padding: 10px 16px;
+  border: 1px solid #cfe3d5;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #07583d;
+  font-size: 13px;
+  font-weight: 700;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.cc-prof-preview-toggle:hover,
+.cc-prof-preview-toggle.is-active {
+  background: #e7f2e9;
+  border-color: #b7d4c2;
+}
+
+/* 2. Drawer Pratinjau Katalog */
+.cc-prof-preview-drawer {
+  padding: 18px 22px;
+  background: #ffffff;
+  border: 1px dashed #b7d4c2;
+  border-radius: 16px;
+}
+
+.cc-prof-preview-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  font-size: 12px;
+}
+
+.cc-prof-preview-label span {
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: #07583d;
+}
+
+.cc-prof-preview-label small {
+  color: #718276;
+}
+
+.cc-prof-preview-card {
+  padding: 16px 18px;
+  background: #fafdfb;
+  border: 1px solid #e2eee4;
+  border-radius: 12px;
+}
+
+.cc-prof-preview-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cc-prof-preview-top > div {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.cc-prof-preview-top strong {
+  font-size: 15px;
+  color: #17251d;
+}
+
+.cc-prof-preview-top small {
+  font-size: 12px;
+  color: #64746a;
+}
+
+.cc-prof-preview-card > p {
+  margin: 12px 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #4f665a;
+}
+
+.cc-prof-preview-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding-top: 10px;
+  border-top: 1px solid #e8f0e9;
+  font-size: 12px;
+  color: #64746a;
+}
+
+/* 3. Grid Asimetris Kiri-Kanan */
+.cc-prof-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(310px, 0.95fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.cc-prof-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.cc-prof-card {
+  background: #ffffff;
+  border: 1px solid #e2eee4;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 8px 24px #183d2b0a;
+}
+
+.cc-prof-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.cc-prof-card-head h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.2px;
+  color: #17251d;
+}
+
+.cc-prof-card-head p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #64746a;
+  line-height: 1.5;
+}
+
+/* Kelompok Form di Kolom Kiri */
+.cc-prof-section {
+  padding-top: 18px;
+  margin-top: 18px;
+  border-top: 1px solid #edf4ee;
+}
+
+.cc-prof-section:first-of-type {
+  padding-top: 0;
+  margin-top: 0;
+  border-top: 0;
+}
+
+.cc-prof-section-title {
+  display: block;
+  margin-bottom: 14px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  color: #6b9a7d;
+}
+
+.cc-prof-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.cc-prof-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cc-prof-field.is-full {
+  grid-column: 1 / -1;
+}
+
+.cc-prof-field > span {
+  font-size: 13px;
+  font-weight: 700;
+  color: #31503c;
+}
+
+/* Override khusus halaman profil agar dominan putih & tidak berbentuk pil */
+.cc-prof-field input,
+.cc-prof-field textarea {
+  width: 100%;
+  padding: 10px 13px;
+  border: 1px solid #dce8de;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #17251d;
+  font-size: 14px;
+  transition: border-color 0.15s, box-shadow 0.15s, background-color 0.15s;
+}
+
+.cc-prof-field input:hover:not(:disabled),
+.cc-prof-field textarea:hover:not(:disabled) {
+  border-color: #b7d4c2;
+}
+
+.cc-prof-field input:focus,
+.cc-prof-field textarea:focus {
+  outline: 0;
+  background: #fafdfb;
+  border-color: #08734d;
+  box-shadow: 0 0 0 3px #08734d1c;
+}
+
+.cc-prof-field input:disabled {
+  background: #f5f9f6;
+  color: #64746a;
+  cursor: not-allowed;
+}
+
+.cc-prof-field textarea {
+  resize: vertical;
+  line-height: 1.55;
+}
+
+.cc-prof-field small {
+  font-size: 12px;
+  color: #7a8c80;
+}
+
+/* Footer Form Organisasi */
+.cc-prof-form-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid #edf4ee;
+}
+
+.cc-prof-feedback {
+  flex: 1;
+  min-width: 0;
+}
+
+.cc-prof-feedback .cc-form-error,
+.cc-prof-feedback .cc-form-success {
+  margin: 0;
+}
+
+.cc-prof-hint {
+  font-size: 12px;
+  color: #718276;
+}
+
+.cc-prof-footer-buttons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.cc-prof-footer-buttons .cc-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.cc-prof-ghost-btn {
+  padding: 10px 15px;
+  border: 1px solid #dce8de;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #4f665a;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.cc-prof-ghost-btn:hover {
+  background: #f0f7f1;
+  color: #17251d;
+}
+
+.cc-prof-ghost-btn.is-sm {
+  padding: 6px 11px;
+  font-size: 12px;
+}
+
+/* 4. Narahubung WhatsApp */
+.cc-prof-slots {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.cc-prof-slot-bar {
+  height: 4px;
+  border-radius: 999px;
+  background: #e7f2e9;
+  transition: background-color 0.2s ease;
+}
+
+.cc-prof-slot-bar.is-filled {
+  background: #08734d;
+}
+
+.cc-prof-contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cc-prof-empty-box {
+  padding: 16px;
+  border: 1px dashed #cfe3d5;
+  border-radius: 12px;
+  background: #fafdfb;
+}
+
+.cc-prof-empty-box strong {
+  display: block;
+  font-size: 13px;
+  color: #17251d;
+}
+
+.cc-prof-empty-box p {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: #64746a;
+  line-height: 1.5;
+}
+
+.cc-prof-contact-item {
+  padding: 14px;
+  border: 1px solid #e6f0e8;
+  border-radius: 12px;
+  background: #ffffff;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.cc-prof-contact-item:hover {
+  border-color: #cfe3d5;
+  box-shadow: 0 4px 12px #183d2b08;
+}
+
+.cc-prof-contact-top {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.cc-prof-contact-top .cc-avatar {
+  width: 36px;
+  height: 36px;
+  background: #e7f2e9;
+  color: #07583d;
+  font-size: 14px;
+}
+
+.cc-prof-contact-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.cc-prof-contact-info strong {
+  font-size: 14px;
+  color: #17251d;
+}
+
+.cc-prof-contact-info span {
+  font-size: 13px;
+  color: #64746a;
+}
+
+.cc-prof-contact-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #f0f6f1;
+}
+
+.cc-prof-quick-links,
+.cc-prof-contact-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cc-prof-chip-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border: 1px solid #dcebe0;
+  border-radius: 999px;
+  background: #f5faf6;
+  color: #07583d;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.cc-prof-chip-btn:hover {
+  background: #e3f0e7;
+}
+
+.cc-prof-link-btn {
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #4f665a;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.cc-prof-link-btn:hover {
+  background: #f0f7f1;
+  color: #07583d;
+}
+
+.cc-prof-link-btn.is-danger:hover {
+  background: #ffebea;
+  color: #b34b43;
+}
+
+/* Mode Edit Pengurus */
+.cc-prof-contact-item.is-editing {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #fafdfb;
+}
+
+.cc-prof-edit-stack {
+  display: grid;
+  gap: 8px;
+}
+
+.cc-prof-edit-stack input {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid #dce8de;
+  border-radius: 8px;
+  background: #ffffff;
+  font-size: 13px;
+}
+
+/* Form Tambah Pengurus */
+.cc-prof-add-area {
+  margin-top: 14px;
+}
+
+.cc-prof-add-trigger {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px dashed #b7d4c2;
+  border-radius: 12px;
+  background: #fafdfb;
+  color: #07583d;
+  font-size: 13px;
+  font-weight: 700;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.cc-prof-add-trigger:hover {
+  background: #eef7f0;
+  border-color: #08734d;
+}
+
+.cc-prof-add-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid #e2eee4;
+  border-radius: 12px;
+  background: #fafdfb;
+}
+
+.cc-prof-add-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #07583d;
+}
+
+/* 5. Sesi Akun */
+.cc-prof-session-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px 22px;
+}
+
+.cc-prof-session-card h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 800;
+  color: #17251d;
+}
+
+.cc-prof-session-card p {
+  margin: 3px 0 0;
+  font-size: 12px;
+  color: #64746a;
+}
+
+.cc-prof-logout-btn {
+  flex-shrink: 0;
+  padding: 9px 15px;
+  border: 1px solid #f0d4d2;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #b34b43;
+  font-size: 13px;
+  font-weight: 700;
+  transition: background-color 0.15s;
+}
+
+.cc-prof-logout-btn:hover {
+  background: #ffebea;
+}
+
+/* Responsif */
+@media (max-width: 960px) {
+  .cc-prof-hero {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cc-prof-hero-side {
+    justify-content: space-between;
+  }
+
+  .cc-prof-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .cc-prof-hero-side {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cc-prof-meter {
+    width: 100%;
+  }
+
+  .cc-prof-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .cc-prof-form-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cc-prof-footer-buttons {
+    justify-content: flex-end;
+  }
+
+  .cc-prof-session-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

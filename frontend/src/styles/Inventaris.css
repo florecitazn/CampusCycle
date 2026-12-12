@@ -1,0 +1,485 @@
+/* Pop-up formulir inventaris */
+.cc-inventory-dialog {
+  width: min(680px, calc(100% - 32px));
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 28px 32px;
+  border: 0;
+  border-radius: 14px;
+  background: #f7f9f8;
+  color: #17251d;
+  box-shadow: 0 24px 60px #17251d33;
+}
+
+.cc-inventory-dialog::backdrop {
+  background: #17251d66;
+}
+
+/* Halaman di belakang pop-up tidak ikut bergulir */
+body:has(.cc-inventory-dialog[open]) {
+  overflow: hidden;
+}
+
+.cc-inventory-dialog .cc-panel-heading {
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+
+.cc-dialog-close {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #64746a;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.cc-dialog-close:hover {
+  background: #e9efeb;
+  color: #17251d;
+}
+
+/* Susunan: label di kiri (rata kanan), isian di kanan */
+.cc-inventory-dialog .cc-form-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  margin: 0;
+}
+
+.cc-inventory-dialog .cc-form-grid label,
+.cc-inventory-dialog .cc-field {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  column-gap: 18px;
+  row-gap: 8px;
+  align-items: start;
+  font-size: 13px;
+  font-weight: 500;
+  color: #4a5a50;
+}
+
+.cc-inventory-dialog label > span,
+.cc-inventory-dialog .cc-field > span {
+  grid-column: 1;
+  padding-top: 12px;
+  text-align: right;
+  line-height: 1.4;
+}
+
+.cc-inventory-dialog label > :not(span),
+.cc-inventory-dialog .cc-field > :not(span) {
+  grid-column: 2;
+}
+
+.cc-inventory-dialog .cc-form-grid input,
+.cc-inventory-dialog .cc-form-grid select,
+.cc-inventory-dialog .cc-form-grid textarea {
+  min-height: 42px;
+  padding: 10px 14px;
+  border: 1px solid #e3e9e5;
+  border-radius: 6px;
+  background-color: #fff;
+  box-shadow: 0 1px 3px #17251d0a;
+  font-weight: 400;
+  color: #17251d;
+}
+
+.cc-inventory-dialog .cc-form-grid select {
+  padding-right: 36px;
+}
+
+.cc-inventory-dialog .cc-form-grid input:focus,
+.cc-inventory-dialog .cc-form-grid select:focus,
+.cc-inventory-dialog .cc-form-grid textarea:focus {
+  border-color: #08734d;
+  box-shadow: 0 0 0 3px #08734d1f;
+}
+
+.cc-inventory-dialog small {
+  font-size: 12px;
+  font-weight: 400;
+  color: #7a8c80;
+}
+
+/* Bagian biaya sewa */
+.cc-inventory-dialog h3 {
+  margin: 10px 0 14px 188px;
+  font-size: 14px;
+}
+
+.cc-inventory-dialog h3 ~ .cc-form-grid {
+  margin-top: 14px;
+}
+
+/* Tombol simpan di tengah */
+.cc-inventory-dialog .cc-form-submit {
+  display: flex;
+  min-width: 220px;
+  margin: 26px auto 0;
+  border-radius: 8px;
+}
+
+.cc-inventory-dialog .cc-form-error {
+  margin-top: 14px;
+  text-align: center;
+}
+
+/* Pratinjau foto */
+.cc-photo-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 10px;
+}
+
+.cc-photo-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cc-photo-preview img {
+  width: 100%;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* Layar ponsel: label pindah ke atas isian */
+@media (max-width: 600px) {
+  .cc-inventory-dialog {
+    padding: 22px 18px;
+  }
+
+  .cc-inventory-dialog .cc-form-grid label,
+  .cc-inventory-dialog .cc-field {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 6px;
+  }
+
+  .cc-inventory-dialog label > :not(span),
+  .cc-inventory-dialog .cc-field > :not(span) {
+    grid-column: 1;
+  }
+
+  .cc-inventory-dialog label > span,
+  .cc-inventory-dialog .cc-field > span {
+    padding-top: 0;
+    text-align: left;
+  }
+
+  .cc-inventory-dialog h3 {
+    margin-left: 0;
+  }
+}
+
+
+/* ==============================
+   GALERI FOTO INVENTARIS
+============================== */
+
+.cc-inventory-gallery-section {
+  margin-bottom: 24px;
+}
+
+.cc-gallery-count {
+  color: #64748b;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.cc-inventory-gallery {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 8px 2px 14px;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+}
+
+.cc-inventory-gallery-card {
+  flex: 0 0 190px;
+  min-width: 190px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: white;
+}
+
+.cc-inventory-gallery-card img,
+.cc-inventory-gallery-placeholder {
+  width: 100%;
+  height: 135px;
+  object-fit: cover;
+  display: block;
+}
+
+.cc-inventory-gallery-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f1f5f9;
+}
+
+.cc-inventory-gallery-placeholder span {
+  font-size: 42px;
+}
+
+.cc-inventory-gallery-card p {
+  margin: 0;
+  padding: 10px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ==============================
+   FORM INVENTARIS FULL PAGE
+============================== */
+
+.cc-inventory-form-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 760px;
+  margin-bottom: 24px;
+}
+
+.cc-inventory-form-page .cc-form-section {
+  margin: 0;
+}
+
+.cc-inventory-form-page .cc-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 20px;
+}
+
+/* Breadcrumb */
+.cc-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+  font-size: 13px;
+  color: #64746a;
+}
+
+.cc-breadcrumb a {
+  color: #08734d;
+  text-decoration: none;
+}
+
+.cc-breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.cc-breadcrumb [aria-current="page"] {
+  color: #17251d;
+  font-weight: 500;
+}
+
+.cc-required {
+  color: #64746a;
+  font-weight: 600;
+}
+
+.cc-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Upload foto */
+.cc-dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  margin-top: 16px;
+  padding: 28px 16px;
+  border: 1.5px dashed #7a8c80;
+  border-radius: 10px;
+  background: #f7f9f8;
+  color: #17251d;
+  cursor: pointer;
+}
+
+.cc-dropzone:hover,
+.cc-dropzone:focus-visible {
+  border-color: #08734d;
+  background: #e9efeb;
+  outline: none;
+}
+
+.cc-photo-single {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.cc-photo-single img {
+  width: 220px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+}
+
+.cc-photo-actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* Pilihan biaya sewa (radio) */
+.cc-radio-group {
+  display: flex;
+  gap: 12px;
+  margin: 16px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.cc-inventory-form-page .cc-radio-option {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  min-width: 150px;
+  padding: 12px 16px;
+  border: 1px solid #e3e9e5;
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.cc-inventory-form-page .cc-radio-option:has(input:checked) {
+  border-color: #08734d;
+  box-shadow: 0 0 0 3px #08734d1f;
+}
+
+.cc-inventory-form-page .cc-radio-option input {
+  width: auto;
+  margin: 0;
+  accent-color: #08734d;
+}
+
+.cc-inventory-form-page .cc-radio-option span {
+  font-weight: 500;
+}
+
+.cc-inventory-form-page label,
+.cc-inventory-form-page .cc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cc-inventory-form-page label span,
+.cc-inventory-form-page .cc-field > span {
+  font-size: 14px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.cc-inventory-form-page .cc-full-field {
+  grid-column: 1 / -1;
+}
+
+.cc-inventory-form-page input,
+.cc-inventory-form-page select,
+.cc-inventory-form-page textarea {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.cc-inventory-form-page .cc-field small {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.cc-photo-preview-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.cc-photo-preview {
+  width: 130px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cc-photo-preview img {
+  width: 130px;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+}
+
+.cc-rental-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cc-rental-section h3 {
+  margin: 0;
+}
+
+.cc-rental-fields {
+  margin-top: 12px;
+}
+
+.cc-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+@media (max-width: 640px) {
+  .cc-inventory-gallery-card {
+    flex-basis: 155px;
+    min-width: 155px;
+  }
+
+  .cc-inventory-gallery-card img,
+  .cc-inventory-gallery-placeholder {
+    height: 115px;
+  }
+
+  .cc-form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .cc-inventory-form-page .cc-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cc-radio-group {
+    flex-direction: column;
+  }
+
+  .cc-form-actions button,
+  .cc-form-actions a {
+    width: 100%;
+    text-align: center;
+  }
+}

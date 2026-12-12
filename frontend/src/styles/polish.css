@@ -1,0 +1,438 @@
+/* ============================================================
+   Gaya seragam: putih + hijau, minimalis, pola UI yang lazim
+   Berlaku untuk halaman pengguna (.cc-app-shell) dan dialog admin
+   ============================================================ */
+
+.cc-app-shell,
+.ca-shell {
+  --g-50: #f0fdf4;
+  --g-100: #dcfce7;
+  --g-200: #bbf7d0;
+  --g-600: #16a34a;
+  --g-700: #15803d;
+  --g-800: #075f43;
+  --ink: #111827;
+  --ink-2: #374151;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --line-soft: #f3f4f6;
+  --r: 12px;
+}
+
+/* ---------- Judul halaman ---------- */
+.cc-app-shell .cc-page-heading h1 {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin: 0;
+}
+.cc-app-shell .cc-page-heading p {
+  color: var(--muted);
+  margin: 6px 0 0;
+}
+
+/* ---------- Tautan kembali (breadcrumb sederhana) ---------- */
+.cc-app-shell .cc-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 16px;
+  color: var(--g-700);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.cc-app-shell .cc-back-link:hover { text-decoration: underline; }
+
+/* ---------- Kartu / panel ---------- */
+.cc-app-shell .cc-panel {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: none;
+  padding: 24px;
+  margin-bottom: 20px;
+}
+.cc-app-shell .cc-panel-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.cc-app-shell .cc-panel-heading h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.cc-app-shell .cc-panel-heading p {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* ---------- Formulir ---------- */
+.cc-app-shell .cc-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 24px;
+}
+.cc-app-shell .cc-form-grid > .cc-full-field,
+.cc-app-shell .cc-form-grid .cc-full-field { grid-column: 1 / -1; }
+
+.cc-app-shell .cc-form-grid label,
+.cc-app-shell .cc-loan-form label,
+.cc-app-shell .loan-action-box label,
+.cc-app-shell .cc-planner label {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.cc-app-shell .cc-form-grid label > span:first-child { font-size: 13px; font-weight: 600; color: var(--ink-2); }
+
+.cc-app-shell input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+.cc-app-shell select,
+.cc-app-shell textarea {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.cc-app-shell input:not([type="file"]):not([type="checkbox"]):not([type="radio"]),
+.cc-app-shell select { height: 42px; }
+.cc-app-shell textarea { resize: vertical; line-height: 1.5; }
+.cc-app-shell input::placeholder,
+.cc-app-shell textarea::placeholder { color: #9ca3af; }
+.cc-app-shell input:focus,
+.cc-app-shell select:focus,
+.cc-app-shell textarea:focus {
+  outline: 0;
+  border-color: var(--g-600);
+  box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.14);
+}
+.cc-app-shell input:disabled,
+.cc-app-shell select:disabled { background: #f9fafb; color: var(--muted); }
+
+/* Subjudul bagian di dalam form (mis. Biaya sewa) */
+.cc-app-shell .cc-form-panel .cc-full-field > h3 {
+  margin: 4px 0 14px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.cc-app-shell .cc-form-panel .cc-full-field > label { max-width: 320px; }
+.cc-app-shell .cc-form-panel .cc-full-field > .cc-form-grid { margin-top: 16px; }
+
+/* Tombol simpan: kanan bawah, seperti form pada umumnya */
+.cc-app-shell .cc-form-submit {
+  display: block;
+  margin: 28px 0 0 auto;
+  min-width: 180px;
+}
+
+/* ---------- Area foto (paling atas di form) ---------- */
+.cc-app-shell .cc-form-panel > .cc-full-field:first-child {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin: 0 0 24px !important;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+}
+.cc-app-shell .cc-form-panel > .cc-full-field:first-child img {
+  width: 140px !important;
+  height: 140px !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: cover;
+  border-radius: var(--r) !important;
+  border: 1px solid var(--line);
+}
+.cc-app-shell .cc-form-panel > .cc-full-field:first-child > div { margin: 0 !important; }
+.cc-app-shell input[type="file"] {
+  width: 100%;
+  padding: 18px;
+  font-size: 14px;
+  color: var(--muted);
+  background: var(--g-50);
+  border: 1.5px dashed #86efac;
+  border-radius: var(--r);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.cc-app-shell input[type="file"]:hover { background: var(--g-100); border-color: var(--g-600); }
+.cc-app-shell input[type="file"]::file-selector-button {
+  margin-right: 14px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--g-600);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+.cc-app-shell input[type="file"]::file-selector-button:hover { background: var(--g-700); }
+
+/* ---------- Tombol ---------- */
+.cc-app-shell .cc-button,
+.cc-app-shell .cc-outline-button,
+.cc-app-shell .cc-small-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font: inherit;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+}
+.cc-app-shell .cc-button {
+  height: 42px;
+  padding: 0 20px;
+  color: #fff;
+  background: var(--g-600);
+  border: 1px solid var(--g-600);
+  border-radius: 10px;
+  box-shadow: none;
+  font-size: 14px;
+}
+.cc-app-shell .cc-button:hover:not(:disabled) { background: var(--g-700); border-color: var(--g-700); }
+.cc-app-shell .cc-button:active:not(:disabled) { transform: translateY(1px); }
+.cc-app-shell .cc-button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.cc-app-shell .cc-outline-button {
+  height: 42px;
+  padding: 0 18px;
+  color: var(--ink-2);
+  background: #fff;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  font-size: 14px;
+}
+.cc-app-shell .cc-outline-button:hover:not(:disabled) { color: var(--g-800); background: var(--g-50); border-color: var(--g-600); }
+.cc-app-shell .cc-outline-button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.cc-app-shell .cc-small-button {
+  height: 34px;
+  padding: 0 14px;
+  color: var(--g-800);
+  background: #fff;
+  border: 1px solid var(--g-200);
+  border-radius: 8px;
+  font-size: 13px;
+}
+.cc-app-shell .cc-small-button:hover { background: var(--g-50); border-color: var(--g-600); }
+
+/* ---------- Pesan ---------- */
+.cc-app-shell .cc-form-error,
+.cc-app-shell .cc-form-success {
+  margin: 16px 0 0;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+.cc-app-shell .cc-form-error { color: #b91c1c; background: #fef2f2; border: 1px solid #fecaca; }
+.cc-app-shell .cc-form-success { color: var(--g-800); background: var(--g-50); border: 1px solid var(--g-200); }
+.cc-app-shell .cc-muted { color: var(--muted); font-size: 14px; }
+
+/* ---------- Tabel ---------- */
+.cc-app-shell .cc-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r); }
+.cc-app-shell .cc-table { width: 100%; border-collapse: collapse; background: #fff; }
+.cc-app-shell .cc-table th {
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  background: #f9fafb;
+  border-bottom: 1px solid var(--line);
+}
+.cc-app-shell .cc-table td {
+  padding: 14px 16px;
+  font-size: 14px;
+  color: var(--ink-2);
+  border-bottom: 1px solid var(--line-soft);
+  vertical-align: middle;
+}
+.cc-app-shell .cc-table tbody tr:last-child td { border-bottom: 0; }
+.cc-app-shell .cc-table tbody tr:hover { background: #fafffb; }
+
+.cc-app-shell .cc-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.cc-app-shell .cc-status.status-green { color: #166534; background: var(--g-100); }
+.cc-app-shell .cc-status.status-yellow { color: #854d0e; background: #fef9c3; }
+.cc-app-shell .cc-status.status-blue { color: #1e40af; background: #dbeafe; }
+.cc-app-shell .cc-status.status-red { color: #b91c1c; background: #fee2e2; }
+
+/* ---------- Dialog (detail & formulir pinjam) ---------- */
+:is(.cc-app-shell, .ca-shell) .cc-dialog,
+:is(.cc-app-shell, .ca-shell) .cc-inventory-dialog {
+  width: min(640px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+  padding: 24px 28px 28px;
+  color: var(--ink);
+  background: #fff;
+  border: 0;
+  border-radius: 20px;
+  box-shadow: 0 24px 64px rgba(17, 24, 39, 0.22);
+  overflow-y: auto;
+}
+:is(.cc-app-shell, .ca-shell) .cc-dialog::backdrop,
+:is(.cc-app-shell, .ca-shell) .cc-inventory-dialog::backdrop {
+  background: rgba(17, 24, 39, 0.45);
+  backdrop-filter: blur(2px);
+}
+:is(.cc-app-shell, .ca-shell) .cc-dialog .cc-panel-heading {
+  margin: 0 0 18px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+:is(.cc-app-shell, .ca-shell) .cc-dialog .cc-panel-heading h2 { font-size: 20px; }
+:is(.cc-app-shell, .ca-shell) .cc-dialog .cc-panel-heading .cc-outline-button {
+  height: 34px;
+  padding: 0 14px;
+  font-size: 13px;
+}
+:is(.cc-app-shell, .ca-shell) .cc-dialog h3 { margin: 0 0 10px; font-size: 15px; font-weight: 700; }
+
+/* ---------- Daftar rincian: label kiri, nilai kanan ---------- */
+:is(.cc-app-shell, .ca-shell) .cc-detail-list {
+  display: block;
+  margin: 0 0 20px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  overflow: hidden;
+}
+:is(.cc-app-shell, .ca-shell) .cc-detail-list > div {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  gap: 16px;
+  padding: 12px 16px;
+  background: #fff;
+  border-bottom: 1px solid var(--line-soft);
+}
+:is(.cc-app-shell, .ca-shell) .cc-detail-list > div:nth-child(even) { background: #fafafa; }
+:is(.cc-app-shell, .ca-shell) .cc-detail-list > div:last-child { border-bottom: 0; }
+:is(.cc-app-shell, .ca-shell) .cc-detail-list dt {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+}
+:is(.cc-app-shell, .ca-shell) .cc-detail-list dd {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  word-break: break-word;
+}
+:is(.cc-app-shell, .ca-shell) .cc-detail-list a { color: var(--g-700); }
+
+/* ---------- Aksi di dialog ---------- */
+.cc-app-shell .cc-detail-actions,
+.cc-app-shell .cc-dialog-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.cc-app-shell .cc-dialog-action { margin-top: 16px; }
+.cc-app-shell .cc-button-full { width: 100%; }
+
+.cc-app-shell .loan-action-box {
+  display: grid;
+  gap: 12px;
+  margin-top: 18px;
+  padding: 16px;
+  background: var(--g-50);
+  border: 1px solid var(--g-200);
+  border-radius: var(--r);
+}
+.cc-app-shell .loan-action-box strong { color: var(--g-800); }
+
+.cc-app-shell .cc-loan-form {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.cc-app-shell .cc-loan-form h3 { margin-bottom: 16px; }
+
+/* ---------- Dokumen & riwayat ---------- */
+:is(.cc-app-shell, .ca-shell) .loan-docs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+:is(.cc-app-shell, .ca-shell) .loan-docs h3 { width: 100%; margin: 0 0 2px; }
+:is(.cc-app-shell, .ca-shell) .loan-timeline { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--line); }
+:is(.cc-app-shell, .ca-shell) .loan-timeline ol {
+  margin: 0;
+  padding: 0 0 0 18px;
+  list-style: none;
+  border-left: 2px solid var(--g-100);
+}
+:is(.cc-app-shell, .ca-shell) .loan-timeline li {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  padding: 0 0 18px 14px;
+  font-size: 14px;
+  color: var(--ink);
+}
+:is(.cc-app-shell, .ca-shell) .loan-timeline li:last-child { padding-bottom: 0; }
+:is(.cc-app-shell, .ca-shell) .loan-timeline li::before {
+  content: "";
+  position: absolute;
+  left: -25px;
+  top: 5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--g-600);
+  box-shadow: 0 0 0 3px #fff;
+}
+:is(.cc-app-shell, .ca-shell) .loan-timeline small { color: var(--muted); font-size: 12px; }
+.cc-app-shell .loan-dialog-image { width: 100%; max-height: 220px; object-fit: cover; border-radius: var(--r); margin-bottom: 16px; }
+
+/* ---------- Responsif ---------- */
+@media (max-width: 720px) {
+  .cc-app-shell .cc-form-grid { grid-template-columns: 1fr; }
+  .cc-app-shell .cc-form-submit { width: 100%; margin-left: 0; }
+  .cc-app-shell .cc-panel { padding: 18px; }
+  :is(.cc-app-shell, .ca-shell) .cc-dialog { padding: 20px; }
+}
+@media (max-width: 520px) {
+  :is(.cc-app-shell, .ca-shell) .cc-detail-list > div { grid-template-columns: 1fr; gap: 2px; }
+}
